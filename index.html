@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owl Vzlom Squad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #333;
+            border-top: 3px solid #00ff88;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Music Controls */
+        .music-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px 15px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid #00ff88;
+        }
+
+        .music-btn {
+            background: none;
+            border: none;
+            color: #00ff88;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            background: rgba(0, 255, 136, 0.2);
+            transform: scale(1.1);
+        }
+
+        /* Smooth fade-in */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 2px solid #00ff88;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(0, 255, 136, 0.3); }
+            to { box-shadow: 0 0 30px rgba(0, 255, 136, 0.6); }
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #00ff88, #0088ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-btn:hover {
+            background: rgba(0, 255, 136, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section h2 {
+            color: #00ff88;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        /* Grid layouts */
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .guide-card {
+            background: rgba(0, 255, 136, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .guide-card:hover {
+            background: rgba(0, 255, 136, 0.2);
+            transform: scale(1.05);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .member-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .member-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .member-role {
+            color: #0088ff;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Donate section */
+        .donate-options {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .donate-card {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 250px;
+        }
+
+        .donate-btn {
+            background: linear-gradient(45deg, #ffd700, #ffaa00);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1rem;
+        }
+
+        .donate-btn:hover {
+            transform: scale(1.1);
+            background: linear-gradient(45deg, #ffaa00, #ffd700);
+        }
+
+        .donation-alerts-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .donation-alerts-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+            background: linear-gradient(45deg, #ff8e8e, #ff6b6b);
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 200px;
+            background: #333;
+            transition: all 0.3s ease;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            border-color: #00ff88;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3rem;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .music-controls {
+                top: 10px;
+                right: 10px;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .gallery-item {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Music Controls -->
+    <div class="music-controls">
+        <button class="music-btn" id="musicToggle">🔊</button>
+        <button class="music-btn" id="volumeDown">🔉</button>
+        <button class="music-btn" id="volumeUp">🔊</button>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://files.catbox.moe/a4zhuw.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">🦉</div>
+        <h1>Owl Vzlom</h1>
+        <p>Комьюнити по бруту камер и серому хакингу</p>
+        
+        <div class="social-links">
+            <a href="https://www.youtube.com/@OwlVzlom" class="social-btn" target="_blank">YouTube</a>
+            <a href="https://t.me/+bJmN-r77MH05Nzg5" class="social-btn" target="_blank">Telegram</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Guides Section -->
+        <section class="section fade-in">
+            <h2>📚 Гайды и материалы</h2>
+            <div class="guides-grid">
+                <a href="https://www.mediafire.com/file/6mg33or8r3mc04t/Инструкция+по+бруту+IP+камер.pdf/file" class="guide-card" target="_blank">
+                    <h3>Гайд по бруту камер и поиску их айпиадресов</h3>
+                    <p>Полная информация как находить айпи адреса для брута камер видео наблюдения</p>
+                    <small>Скачать с MediaFire</small>
+                </a>
+                <a href="https://www.mediafire.com/file/mj8j2nb52lbnv5t/Pack-zvukov.zip/file" class="guide-card" target="_blank">
+                    <h3>Звуки для троллинга камер и всякие программы.</h3>
+                    <p>Тут вы найдёте звуки, чистые программы по типу кряка саунпада и многово другого.</p>
+                    <small>Скачать с MediaFire</small>
+                </a>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="section fade-in">
+            <h2>👥 Наша команда</h2>
+            <div class="team-grid">
+                <div class="member-card">
+                    <div class="member-role">Основатель</div>
+                    <div class="member-name">S0vanutiy</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-role">Администраторы</div>
+                    <div class="member-name">Raz_piz_dyay</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-role">Модераторы</div>
+                    <div class="member-name">Идёт набор</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-role">Разработчики</div>
+                    <div class="member-name">S0vanutiy, OlegDev, WhoIsNobody?</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="section fade-in">
+            <h2>🖼️ Галерея</h2>
+            <p>Наш проект:</p>
+            <div class="gallery">
+                <div class="gallery-item" style="background-image: url('https://i.ibb.co/W49SwyRP/image.png')"></div>
+                <div class="gallery-item" style="background-image: url('https://i.ibb.co/tphxmsPW/image.png')"></div>
+                <div class="gallery-item" style="background-image: url('https://i.ibb.co/QF9XKxyv/image.png')"></div>
+                <div class="gallery-item" style="background-image: url('https://i.ibb.co/mr5gnf6g/image.png')"></div>
+            </div>
+        </section>
+
+        <!-- Donate Section -->
+        <section class="section fade-in">
+            <h2>💎 Поддержать проект</h2>
+            <p>Если вам нравится наш проект, вы можете поддержать нас донатом:</p>
+            
+            <!-- Donation Alerts Button -->
+            <div style="text-align: center; margin: 2rem 0;">
+                <a href="https://dalink.to/owl_vzlom" class="donation-alerts-btn" target="_blank">
+                    💰 Поддержать через Donation Alerts
+                </a>
+            </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://www.youtube.com/@OwlVzlom" class="social-btn" target="_blank">📺 YouTube</a>
+            <a href="https://t.me/+bJmN-r77MH05Nzg5" class="social-btn" target="_blank">📱 Telegram</a>
+        </div>
+        <p style="margin-top: 1rem;">Owl Vzlom Squad © 2025. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('preloader').style.opacity = '0';
+                document.getElementById('preloader').style.visibility = 'hidden';
+                
+                // Анимация появления элементов
+                const fadeElements = document.querySelectorAll('.fade-in');
+                fadeElements.forEach((el, index) => {
+                    setTimeout(() => {
+                        el.classList.add('visible');
+                    }, 200 * index);
+                });
+            }, 1000);
+        });
+
+        // Music Controls
+        const music = document.getElementById('backgroundMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        const volumeDown = document.getElementById('volumeDown');
+        const volumeUp = document.getElementById('volumeUp');
+
+        let isPlaying = false;
+
+        musicToggle.addEventListener('click', function() {
+            if (isPlaying) {
+                music.pause();
+                musicToggle.textContent = '🔇';
+            } else {
+                music.play().catch(e => console.log('Auto-play prevented:', e));
+                musicToggle.textContent = '🔊';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        volumeDown.addEventListener('click', function() {
+            if (music.volume > 0) {
+                music.volume = Math.max(0, music.volume - 0.1);
+            }
+        });
+
+        volumeUp.addEventListener('click', function() {
+            if (music.volume < 1) {
+                music.volume = Math.min(1, music.volume + 0.1);
+            }
+        });
+
+        // Автозапуск музыки (с задержкой для пользовательского взаимодействия)
+        setTimeout(() => {
+            if (!isPlaying) {
+                music.play().catch(e => console.log('Auto-play prevented, user interaction required'));
+                isPlaying = true;
+                musicToggle.textContent = '🔊';
+            }
+        }, 3000);
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Copy to clipboard function
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Кошелек скопирован в буфер обмена!');
+            });
+        }
+
+        // Загрузка изображений с обработкой ошибок
+        document.addEventListener('DOMContentLoaded', function() {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            galleryItems.forEach(item => {
+                const img = new Image();
+                img.src = item.style.backgroundImage.replace('url("', '').replace('")', '');
+                img.onerror = function() {
+                    item.innerHTML = 'Ошибка загрузки';
+                    item.style.display = 'flex';
+                    item.style.alignItems = 'center';
+                    item.style.justifyContent = 'center';
+                    item.style.color = '#ff6b6b';
+                    item.style.fontWeight = 'bold';
+                };
+            });
+        });
+    </script>
+</body>
+</html>
